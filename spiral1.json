@@ -1,0 +1,27 @@
+{
+    "id":0,
+    "title":"Spirale 1",
+    "about":"",
+    "boardRows": [
+        "                ",
+        " brbbbbbbbbbbbb ",
+        " b            g ",
+        " b brbbbbbbbb b ",
+        " b b        g b ",
+        " b g      B b b ",
+        " b bbbbbbrb b b ",
+        " g          b b ",
+        " bbbbbbbbbbrb b ",
+        "              b ",
+        " bbbbbbbbbbbbgb ",
+        "                "
+    ],
+    "robot": {
+        "col":2,
+        "row":10,
+        "dir":0
+    },
+    "subs":[6,0,0,0,0],
+    "coloring": "",
+    "next": "color1"
+}

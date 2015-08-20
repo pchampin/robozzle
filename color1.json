@@ -1,0 +1,27 @@
+{
+    "id":0,
+    "title":"Coloriage 1",
+    "about":"Il faut tourner à gauche sur les verts, mais seulement la première fois...",
+    "boardRows": [
+        "                ",
+        " Rbbbbbr        ",
+        " b     b   rbR  ",
+        " b     b   b b  ",
+        " rbbbbbg   b b  ",
+        "       b   b b  ",
+        " rbbgbbrbbbgbr  ",
+        " b  b  b        ",
+        " b  b  gbbbbr   ",
+        " b  b  b    b   ",
+        " Rbbr  rbbbbR   ",
+        "                "
+    ],
+    "robot": {
+        "col":7,
+        "row":6,
+        "dir":0
+    },
+    "subs":[6,0,0,0,0],
+    "coloring": "b",
+    "next": ""
+}
