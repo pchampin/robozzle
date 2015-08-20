@@ -53,11 +53,11 @@
         }
 
         if (puzzle.allowedCommands === undefined) {
-            puzzle.allowedCommand = 0;
+            puzzle.allowedCommands = 0;
             var coloring = puzzle.coloring || "";
-            if (coloring.contains('r')) { puzzle.allowedCommand += 1; }
-            if (coloring.contains('g')) { puzzle.allowedCommand += 2; }
-            if (coloring.contains('b')) { puzzle.allowedCommand += 4; }
+            if (coloring.contains('r')) { puzzle.allowedCommands += 1; }
+            if (coloring.contains('g')) { puzzle.allowedCommands += 2; }
+            if (coloring.contains('b')) { puzzle.allowedCommands += 4; }
         }
     }
 }());
