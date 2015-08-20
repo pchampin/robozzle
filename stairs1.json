@@ -1,0 +1,26 @@
+{
+    "id":0,
+    "title":"Escalier 1",
+    "about":"N'utilisez que les flêches",
+    "boardRows": [
+        "                ",
+        "                ",
+        "                ",
+        "                ",
+        "                ",
+        "                ",
+        "                ",
+        "      bB        ",
+        "     bb         ",
+        "    bb          ",
+        "   bb           ",
+        "                "
+    ],
+    "robot": {
+        "col":3,
+        "row":10,
+        "dir":0
+    },
+    "subs":[16,0,0,0,0],
+    "coloring": ""
+}

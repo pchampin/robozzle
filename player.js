@@ -1,21 +1,61 @@
+/* jshint browser: true, devel: true */
 /* globals base,robozzle */
 
-var puzzles = [{
-    id:27,
-    title:"Stairs",
-    about:"",
-    robotCol:3,
-    robotRow:10,
-    robotDir:0,
-    subs:[10,0,0,0,0],
-    allowedCommands:0,
-    board:"                            BB             BB             BB             BB             BB             BB             BB             BB             BB             bB                           "
-}];
 
-base.require('html', 'robozzle');
+(function() {
+    base.require('html', 'robozzle');
+    
+    base.domReady(function() {
+        console.log(getURLParams());
+        var puzzleName = getURLParams().load || "stairs1";
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", puzzleName + ".json");
+        xhr.onerror = function() {
+            alert("could not load puzzle");
+        };
+        xhr.onload = function() {
+            var puzzle = JSON.parse(xhr.responseText);
+            preparePuzzle(puzzle);
+            robozzle.CreateBoard(
+                puzzle.boardRows[0].length,
+                puzzle.boardRows.length,
+                puzzle.subs.length,
+                Math.max.apply(null, puzzle.subs));
+            robozzle.LoadPuzzle(puzzle,[]);
+        };
+        xhr.send();
+    });
 
-base.domReady(function() {
-    robozzle.CreateBoard(16, 12, 5, 10);
-    robozzle.LoadPuzzle(puzzles[0],[]);
-});
+    function getURLParams() {
+        var ret = {};
+        var items = document.location.search.substr(1).split("&");
+        for (var item of items) {
+            var pair = item.split("=");
+            ret[pair[0]] = pair[1];
+        }
+        return ret;
+    }
+                  
+    function preparePuzzle(puzzle) {
+        /* transform the JSON puzzle into what robozzle.LoadPuzzle expects */
+
+        if (puzzle.board === undefined) {
+            puzzle.board = String.concat.apply(null, puzzle.boardRows);
+        }
+
+        if (puzzle.robotCol === undefined) {
+            puzzle.robotCol = puzzle.robot.col;
+            puzzle.robotRow = puzzle.robot.row;
+            puzzle.robotDir = puzzle.robot.dir;
+        }
+
+        if (puzzle.allowedCommands === undefined) {
+            puzzle.allowedCommand = 0;
+            var coloring = puzzle.coloring || "";
+            if (coloring.contains('r')) { puzzle.allowedCommand += 1; }
+            if (coloring.contains('g')) { puzzle.allowedCommand += 2; }
+            if (coloring.contains('b')) { puzzle.allowedCommand += 4; }
+        }
+    }
+}());
 
