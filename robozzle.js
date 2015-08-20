@@ -3,6 +3,10 @@
 // Copyright © 2009, Blake Coverett 
 // Use and Redistribute Freely under the Ms-PL
 // http://www.opensource.org/licenses/ms-pl.html
+
+// jshint -W069,  browser:true, devel:true
+/* globals base,html */
+
 base.require('html');
 var robozzle = (function() {
     var module = {};
@@ -15,12 +19,12 @@ var robozzle = (function() {
 
     var SetSprite = function(elem, sprite) {
         elem.style.backgroundPosition = sprite;
-    }
+    };
     var MergeSprites = function(row, col) {
         var r = row.split(' ');
         var c = col.split(' ');
         return c[0] + ' ' + r[1];
-    }
+    };
 
     var SetCell = function(x, y, c) {
         SetSprite(board[y][x], cellSprites[c]);
@@ -30,21 +34,21 @@ var robozzle = (function() {
             ++stars;
         } else
             board[y][x].puzzleStar = false;
-    }
+    };
     var GetCell = function(x, y) {
         return { color: board[y][x].puzzleColor, star: board[y][x].puzzleStar };
-    }
+    };
     var ClearContent = function(x, y) {
         SetCell(x, y, board[y][x].puzzleColor);
-    }
+    };
     var SetRobot = function() {
         SetCell(col, row, board[row][col].puzzleColor + dir);
-    }
+    };
     var SetProgramBlock = function(block, cmd) {
         cmd = cmd.toLowerCase().split('-');
         var predicate, action;
-        if (cmd.length == 1) {
-            if (cmd[0] == 'nop') {
+        if (cmd.length === 1) {
+            if (cmd[0] === 'nop') {
                 SetSprite(block, programSprites['nop']);
                 block.puzzlePredicate = 'nop';
                 block.puzzleAction = 'nop';
@@ -57,22 +61,22 @@ var robozzle = (function() {
             action = cmd[1];
         }
 
-        if (action == 'red' || action == 'green' || action == 'blue') action = 'paint' + action;
+        if (action === 'red' || action === 'green' || action === 'blue') action = 'paint' + action;
         SetSprite(block, programSprites[predicate + '-' + action]);
         block.puzzlePredicate = predicate;
         block.puzzleAction = action;
-    }
-    var SetProgram = function(func, step, cmd) { SetProgramBlock(program[func][step], cmd); }
+    };
+    var SetProgram = function(func, step, cmd) { SetProgramBlock(program[func][step], cmd); };
     var HighlightStep = function(func, step, showHighlight) {
         program[func][step].innerHTML = showHighlight ? "__" : '';
-    }
+    };
 
     var GetProgramString = function() {
         var programString = '';
         for (var func = 0; func < maxSubs; ++func) {
             for (var step = 0; step < maxSubLength; ++step) {
                 var action = program[func][step].puzzleAction;
-                if (action != "nop") {
+                if (action !== "nop") {
 
                     programString += encodedPredicates[program[func][step].puzzlePredicate];
                     programString += encodedActions[action];
@@ -81,10 +85,10 @@ var robozzle = (function() {
             programString += "|";
         }
         return programString;
-    }
+    };
 
     var actions = {
-        nop: function() { return true },
+        nop: function() { return true; },
         forward: function() {
             ClearContent(col, row);
             var d = directions[dir];
@@ -95,15 +99,15 @@ var robozzle = (function() {
             var c = GetCell(col, row);
             if (c.star) --stars;
             SetRobot();
-            if (c.color == ' ') return false;
+            if (c.color === ' ') return false;
             ++steps;
             return true;
         },
-        left: function() { dir = (dir + 3) % 4; SetRobot(); ++steps; return true },
-        right: function() { dir = (dir + 1) % 4; SetRobot(); ++steps; return true },
-        paintred: function() { SetCell(col, row, 'r'); SetRobot(); ++steps; return true },
-        paintgreen: function() { SetCell(col, row, 'g'); SetRobot(); ++steps; return true },
-        paintblue: function() { SetCell(col, row, 'b'); SetRobot(); ++steps; return true },
+        left: function() { dir = (dir + 3) % 4; SetRobot(); ++steps; return true; },
+        right: function() { dir = (dir + 1) % 4; SetRobot(); ++steps; return true; },
+        paintred: function() { SetCell(col, row, 'r'); SetRobot(); ++steps; return true; },
+        paintgreen: function() { SetCell(col, row, 'g'); SetRobot(); ++steps; return true; },
+        paintblue: function() { SetCell(col, row, 'b'); SetRobot(); ++steps; return true; },
         f1: function() { ++stack[0].step; stack.unshift({ func: 0, step: -1 }); return true; },
         f2: function() { ++stack[0].step; stack.unshift({ func: 1, step: -1 }); return true; },
         f3: function() { ++stack[0].step; stack.unshift({ func: 2, step: -1 }); return true; },
@@ -111,11 +115,11 @@ var robozzle = (function() {
         f5: function() { ++stack[0].step; stack.unshift({ func: 4, step: -1 }); return true; }
     };
     var predicates = {
-        nop: function() { return false },
-        grey: function() { return true },
-        red: function() { return GetCell(col, row).color == 'r' },
-        green: function() { return GetCell(col, row).color == 'g' },
-        blue: function() { return GetCell(col, row).color == 'b' }
+        nop: function() { return false; },
+        grey: function() { return true; },
+        red: function() { return GetCell(col, row).color === 'r'; },
+        green: function() { return GetCell(col, row).color === 'g'; },
+        blue: function() { return GetCell(col, row).color === 'b'; }
     };
 
     var encodedActions = {
@@ -143,11 +147,11 @@ var robozzle = (function() {
 
     var PuzzleFinished = function(isDone) {
         continueRunning = false;
-        for (b in buttons) {
+        for (var b in buttons) {
             if (isDone) { $(b).style.backgroundPosition = buttons[b]; }
             else { $(b).style.backgroundPosition = ""; }
         }
-    }
+    };
 
     var Step = function() {
         var func = stack[0].func;
@@ -184,7 +188,7 @@ var robozzle = (function() {
         }
         while (!predicates[program[stack[0].func][stack[0].step].puzzlePredicate]());
         HighlightStep(stack[0].func, stack[0].step, true);
-        if (continueRunning) window.setTimeout(Step, 40);
+        if (continueRunning) window.setTimeout(Step, 100);
     };
 
     var StepPuzzle = function() {
@@ -192,7 +196,7 @@ var robozzle = (function() {
         continueRunning = false;
         Step();
         return false;
-    }
+    };
 
     var RunPuzzle = function() {
         if (this.style.backgroundPosition) return false;
@@ -202,13 +206,13 @@ var robozzle = (function() {
         } else
             continueRunning = false;
         return false;
-    }
+    };
 
     var ResetPuzzle = function() {
         continueRunning = false;
         window.setTimeout(function() { LoadPuzzle(puzzle); }, 80); //HACK 
         return false;
-    }
+    };
 
     var CreateBoard = module.CreateBoard = function(w, h, subs, subLen) {
         width = w; height = h; maxSubs = subs; maxSubLength = subLen;
@@ -218,17 +222,18 @@ var robozzle = (function() {
         for (var c in colors) {
             var color = colors[c];
             cellSprites[c] = $('board' + color).style.backgroundPosition;
-            if (c != ' ')
+            if (c !== ' ')
                 cellSprites[c.toUpperCase()] = MergeSprites(cellSprites[c], $('star').style.backgroundPosition);
             for (var d = 0; d < 4; ++d)
                 cellSprites[c + d] = MergeSprites(cellSprites[c], $('robot' + d).style.backgroundPosition);
         }
         programSprites = { 'unavailable': $('unavailableProgram').style.backgroundPosition };
-        for (var predicate in predicates)
-            for (var action in actions)
+        var predicate, action;
+        for (predicate in predicates)
+            for (action in actions)
             programSprites[predicate + '-' + action] =
 					    MergeSprites($(predicate).style.backgroundPosition,
-								     $(action == 'nop' ? 'grey' : action).style.backgroundPosition);
+								     $(action === 'nop' ? 'grey' : action).style.backgroundPosition);
         programSprites['grey-nop'] = programSprites['nop'] = $('blankProgram').style.backgroundPosition;
 
         var rowTemplate = { tr: [] };
@@ -236,38 +241,40 @@ var robozzle = (function() {
         for (var y = 0; y < height; ++y) board.push(html.add($('board'), rowTemplate));
         var progTemplate = { tr: [{ th: ['F{num}'], id: 'sub{num}'}] };
         for (var i = 0; i < maxSubLength; ++i) progTemplate.tr.push({ td: html.marker });
-        for (var i = 0; i < maxSubs; ++i) program.push(html.add($('program'), progTemplate, { num: i + 1 }));
+        for (i = 0; i < maxSubs; ++i) program.push(html.add($('program'), progTemplate, { num: i + 1 }));
         base.attach($('runPuzzle'), 'click', RunPuzzle);
         buttons['runPuzzle'] = $('runPuzzle').style.backgroundPosition;
         base.attach($('stepPuzzle'), 'click', StepPuzzle);
         buttons['stepPuzzle'] = $('stepPuzzle').style.backgroundPosition;
         base.attach($('resetPuzzle'), 'click', ResetPuzzle);
-        for (var action in actions) {
+        console.log(actions);
+        /* jshint -W083 */ // Don't make function withing a loop
+        for (action in actions) {
             base.attach($(action), 'click', (function(cmd) {
                 return function() {
                     var p = activeBlock.puzzlePredicate;
-                    SetProgramBlock(activeBlock, ((cmd != 'nop' && p != 'nop') ? p + '-' : '') + cmd);
+                    SetProgramBlock(activeBlock, ((cmd !== 'nop' && p !== 'nop') ? p + '-' : '') + cmd);
                     ResetPuzzle();
-                }
-            })(action));
+                };
+            })(action)); 
         }
-        for (var predicate in predicates) {
-            if (predicate != "nop")
+        for (predicate in predicates) {
+            if (predicate !== "nop")
                 base.attach($(predicate), 'click', (function(pred) {
                     return function() {
                         SetProgramBlock(activeBlock, pred + '-' + activeBlock.puzzleAction);
                         ResetPuzzle();
-                    }
+                    };
                 })(predicate));
         }
 
         centerX = $('robozzle').offsetWidth / 2 + $('robozzle').offsetLeft;
-    }
+    };
 
     var OnProgramClick = function(e) {
         var r = $('resources');
         var s = r.style;
-        if (s.display == 'none' || activeBlock !== this) {
+        if (s.display === 'none' || activeBlock !== this) {
             activeBlock = this;
             s.display = 'block';
             var d = document.documentElement, b = document.body;
@@ -277,7 +284,7 @@ var robozzle = (function() {
             s.top = (y - r.offsetHeight) + 'px';
         } else
             s.display = 'none';
-    }
+    };
 
     var LoadPuzzle = module.LoadPuzzle = function(p, solution) {
         puzzle = p;
@@ -292,7 +299,8 @@ var robozzle = (function() {
         row = puzzle.robotRow;
         dir = puzzle.robotDir;
         SetRobot();
-        for (var func = 0; func < maxSubs; ++func) {
+        var func, step;
+        for (func = 0; func < maxSubs; ++func) {
             if (puzzle.subs[func] > 0) {
                 $('sub' + (func + 1)).style.display = 'block';
                 $('f' + (func + 1)).style.visibility = 'visible';
@@ -300,7 +308,7 @@ var robozzle = (function() {
                 $('sub' + (func + 1)).style.display = 'none';
                 $('f' + (func + 1)).style.visibility = 'hidden';
             }
-            for (var step = 0; step < maxSubLength; ++step) {
+            for (step = 0; step < maxSubLength; ++step) {
                 if (solution !== undefined) SetProgram(func, step, 'nop');
                 try {
                     base.detach(program[func][step], 'click', OnProgramClick);
@@ -316,12 +324,14 @@ var robozzle = (function() {
                 }
             }
         }
-        if (solution !== undefined)
-            for (var func = 0; func < solution.length; ++func)
-            if (solution[func].length > 0) {
-            var funcSteps = solution[func].split(' ');
-            for (var step = 0; step < funcSteps.length; ++step)
-                SetProgram(func, step, funcSteps[step]);
+        if (solution !== undefined) {
+            for (func = 0; func < solution.length; ++func) {
+                if (solution[func].length > 0) {
+                    var funcSteps = solution[func].split(' ');
+                    for (step = 0; step < funcSteps.length; ++step)
+                        SetProgram(func, step, funcSteps[step]);
+                }
+            }
         }
         HighlightStep(stack[0].func, stack[0].step, true);
         $('resources').style.display = 'none';
@@ -329,7 +339,7 @@ var robozzle = (function() {
         $('paintgreen').style.visibility = (puzzle.allowedCommands & 2) ? 'visible' : 'hidden';
         $('paintblue').style.visibility = (puzzle.allowedCommands & 4) ? 'visible' : 'hidden';
         PuzzleFinished(false);
-    }
+    };
 
     return module;
 })();
