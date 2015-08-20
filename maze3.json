@@ -1,0 +1,27 @@
+{
+    "id":0,
+    "title":"Labyrinthe 3",
+    "about":"Un labyrinthe encore plus compliqué (?)",
+    "boardRows": [
+        "                ",
+        "   gbbbbbbbg    ",
+        "   B       b    ",
+        "   gbbrbbBbg    ",
+        "   b  b    b    ",
+        "   b  b    b    ",
+        "   b  b    b    ",
+        "   gbbgbbbbr    ",
+        "   b       b    ",
+        "   b       b    ",
+        "   bbbbbbbbr    ",
+        "                "
+    ],
+    "robot": {
+        "col":3,
+        "row":10,
+        "dir":0
+    },
+    "subs":[6,0,0,0,0],
+    "coloring": "",
+    "next": "cross1"
+}

@@ -1,0 +1,27 @@
+{
+    "id":0,
+    "title":"Stairs",
+    "about":"Lorem ipsum dolor sit amen",
+    "boardRows": [
+        "                ",
+        "            bB  ",
+        "           bb   ",
+        "          bb    ",
+        "         bb     ",
+        "        bb      ",
+        "       bb       ",
+        "      bb        ",
+        "     bb         ",
+        "    bb          ",
+        "   bb           ",
+        "                "
+    ],
+    "robot": {
+        "col":3,
+        "row":10,
+        "dir":0
+    },
+    "subs":[16,0,0,0,0],
+    "coloring": "",
+    "next": "stairs2"
+}

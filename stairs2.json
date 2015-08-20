@@ -1,0 +1,27 @@
+{
+    "id":0,
+    "title":"Escalier 2",
+    "about":"L'instruction 'F1' reprend la ligne 'F1' à partir du début",
+    "boardRows": [
+        "                ",
+        "            bb  ",
+        "           bb   ",
+        "          bB    ",
+        "         bb     ",
+        "        bb      ",
+        "       bb       ",
+        "      bb        ",
+        "     bb         ",
+        "    bb          ",
+        "   bb           ",
+        "                "
+    ],
+    "robot": {
+        "col":3,
+        "row":10,
+        "dir":0
+    },
+    "subs":[6,0,0,0,0],
+    "coloring": "",
+    "next": "maze1"
+}

@@ -1,0 +1,27 @@
+{
+    "id":0,
+    "title":"Labyrinthe 2",
+    "about":"Un labyrinthe plus compliqué (?)",
+    "boardRows": [
+        "                ",
+        "   b            ",
+        "   B            ",
+        "   gbbr         ",
+        "      b         ",
+        "      b         ",
+        "      b         ",
+        "      gbbbbr    ",
+        "           b    ",
+        "           b    ",
+        "   bbbbbbbbr    ",
+        "                "
+    ],
+    "robot": {
+        "col":3,
+        "row":10,
+        "dir":0
+    },
+    "subs":[6,0,0,0,0],
+    "coloring": "",
+    "next": "maze3"
+}
