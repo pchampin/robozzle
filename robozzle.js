@@ -156,7 +156,9 @@ var robozzle = (function() {
     var Step = function() {
         var func = stack[0].func;
         var step = stack[0].step;
+        var delay = 50;
         if (predicates[program[func][step].puzzlePredicate]()) {
+            delay *= 2;
             if (!actions[program[func][step].puzzleAction]()) {
                 alert("Le robot est tombé");
                 PuzzleFinished(true);
@@ -177,18 +179,15 @@ var robozzle = (function() {
         }
 
         HighlightStep(func, step, false);
-        do {
-            if (++stack[0].step >= maxSubLength) {
-                stack.shift();
-                if (stack.length < 1) {
-                    PuzzleFinished(true);
-                    return;
-                }
+        if (++stack[0].step >= maxSubLength) {
+            stack.shift();
+            if (stack.length < 1) {
+                PuzzleFinished(true);
+                return;
             }
         }
-        while (!predicates[program[stack[0].func][stack[0].step].puzzlePredicate]());
         HighlightStep(stack[0].func, stack[0].step, true);
-        if (continueRunning) window.setTimeout(Step, 100);
+        if (continueRunning) window.setTimeout(Step, delay);
     };
 
     var StepPuzzle = function() {
