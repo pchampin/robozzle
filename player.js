@@ -9,7 +9,7 @@
         console.log(getURLParams());
         var puzzleName = getURLParams().load || "stairs1";
         var xhr = new XMLHttpRequest();
-        xhr.open("GET", puzzleName + ".json");
+        xhr.open("GET", "puzzles/" + puzzleName + ".json");
         xhr.onerror = function() {
             alert("could not load puzzle");
         };
