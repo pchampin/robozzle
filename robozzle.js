@@ -1,3 +1,5 @@
+// Adapted by Pierre-Antoine Champin (translated messages)
+// Original file:
 // Copyright © 2009, Blake Coverett 
 // Use and Redistribute Freely under the Ms-PL
 // http://www.opensource.org/licenses/ms-pl.html
@@ -152,19 +154,19 @@ var robozzle = (function() {
         var step = stack[0].step;
         if (predicates[program[func][step].puzzlePredicate]()) {
             if (!actions[program[func][step].puzzleAction]()) {
-                alert("Fell off the puzzle.");
+                alert("Le robot est tombé");
                 PuzzleFinished(true);
                 return;
             }
             if (stars < 1) {
-                alert("Puzzle complete in " + steps + " steps.");
+                alert("Puzzle résolu en " + steps + " étapes.");
                 var params = "solution=" + GetProgramString() + "&levelId=" + puzzle.id;
                 base.postAJAX("/js/submit.aspx", params, null);
                 PuzzleFinished(true);
                 return;
             }
             if (steps > 1000) {
-                alert("Puzzle must be completed in no more than 1000 steps.");
+                alert("Le puzzle doit être résolu en moins de 1000 étapes.");
                 PuzzleFinished(true);
                 return;
             }
