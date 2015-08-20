@@ -22,8 +22,12 @@
                 puzzle.subs.length,
                 Math.max.apply(null, puzzle.subs));
             robozzle.LoadPuzzle(puzzle,[]);
+            var pNext = document.getElementById('next');
+            console.log(puzzle.next);
             if (puzzle.next) {
-                document.getElementById('next').href="?load=" + puzzle.next;
+                pNext.href="?load=" + puzzle.next;
+            } else {
+                pNext.style.display = "none";
             }
         };
         xhr.send();
