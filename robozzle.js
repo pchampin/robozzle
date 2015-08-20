@@ -156,7 +156,7 @@ var robozzle = (function() {
     var Step = function() {
         var func = stack[0].func;
         var step = stack[0].step;
-        var delay = 50;
+        var delay = 30;
         if (predicates[program[func][step].puzzlePredicate]()) {
             delay *= 2;
             if (!actions[program[func][step].puzzleAction]()) {
