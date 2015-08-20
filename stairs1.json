@@ -22,5 +22,6 @@
         "dir":0
     },
     "subs":[16,0,0,0,0],
-    "coloring": ""
+    "coloring": "",
+    "next": "stairs2"
 }

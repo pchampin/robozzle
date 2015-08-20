@@ -29,3 +29,4 @@
 #resetPuzzle:hover { background-position:-75px -60px; }
 #resetPuzzle:active { background-position:-150px -60px; }
 a:active, a:focus { outline: none; }			
+.next { text-align: center }
