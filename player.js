@@ -47,7 +47,7 @@
         /* transform the JSON puzzle into what robozzle.LoadPuzzle expects */
 
         if (puzzle.board === undefined) {
-            puzzle.board = String.concat.apply(null, puzzle.boardRows);
+          puzzle.board = puzzle.boardRows.join('');
         }
 
         if (puzzle.robotCol === undefined) {
@@ -59,9 +59,9 @@
         if (puzzle.allowedCommands === undefined) {
             puzzle.allowedCommands = 0;
             var coloring = puzzle.coloring || "";
-            if (coloring.contains('r')) { puzzle.allowedCommands += 1; }
-            if (coloring.contains('g')) { puzzle.allowedCommands += 2; }
-            if (coloring.contains('b')) { puzzle.allowedCommands += 4; }
+            if (coloring.search('r') >= 0) { puzzle.allowedCommands += 1; }
+            if (coloring.search('g') >= 0) { puzzle.allowedCommands += 2; }
+            if (coloring.search('b') >= 0) { puzzle.allowedCommands += 4; }
         }
     }
 }());
